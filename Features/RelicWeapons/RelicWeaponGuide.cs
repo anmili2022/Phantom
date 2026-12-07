@@ -81,16 +81,26 @@ public static class RelicWeaponGuide
 
     public static readonly IReadOnlyList<PhantomWeaponJob> ZodiacWeaponJobs = new[]
     {
-        new PhantomWeaponJob("pld", "骑士", new[] { new[] { "无锋剑柯塔纳", "神圣盾" }, new[] { "无锋剑柯塔纳·天极", "神圣盾·天极" }, new[] { "无锋剑柯塔纳·魂晶", "神圣盾·魂晶" }, new[] { "无锋剑柯塔纳·魂灵", "神圣盾·魂灵" }, new[] { "无锋剑柯塔纳·新星", "神圣盾·新星" }, new[] { "无锋剑柯塔纳·镇魂", "神圣盾·镇魂" }, new[] { "王者之剑", "圣盾埃癸斯" }, new[] { "王者之剑·本我", "王者之剑·本我（复制品）", "圣盾埃癸斯·本我", "圣盾埃癸斯·本我（复制品）" } }),
-        new PhantomWeaponJob("mnk", "武僧", StageItemsWithReplica("释法来", "释法来·天极", "释法来·魂晶", "释法来·魂灵", "释法来·新星", "释法来·镇魂", "凯撒裂爪", "凯撒裂爪·本我", "凯撒裂爪·本我（复制品）")),
-        new PhantomWeaponJob("war", "战士", StageItemsWithReplica("勇悍斧", "勇悍斧·天极", "勇悍斧·魂晶", "勇悍斧·魂灵", "勇悍斧·新星", "勇悍斧·镇魂", "诸神黄昏斧", "诸神黄昏斧·本我", "诸神黄昏斧·本我（复制品）")),
-        new PhantomWeaponJob("drg", "龙骑士", StageItemsWithReplica("穿心枪盖博尔格", "穿心枪盖博尔格·天极", "穿心枪盖博尔格·魂晶", "穿心枪盖博尔格·魂灵", "穿心枪盖博尔格·新星", "穿心枪盖博尔格·镇魂", "圣枪朗基努斯", "圣枪朗基努斯·本我", "圣枪朗基努斯·本我（复制品）")),
-        new PhantomWeaponJob("brd", "吟游诗人", StageItemsWithReplica("月神之弓", "月神之弓·天极", "月神之弓·魂晶", "月神之弓·魂灵", "月神之弓·新星", "月神之弓·镇魂", "与一之弓", "与一之弓·本我", "与一之弓·本我（复制品）")),
-        new PhantomWeaponJob("whm", "白魔法师", StageItemsWithReplica("酒神杖", "酒神杖·天极", "酒神杖·魂晶", "酒神杖·魂灵", "酒神杖·新星", "酒神杖·镇魂", "涅槃杖", "涅槃杖·本我", "涅槃杖·本我（复制品）")),
-        new PhantomWeaponJob("blm", "黑魔法师", StageItemsWithReplica("星尘杖", "星尘杖·天极", "星尘杖·魂晶", "星尘杖·魂灵", "星尘杖·新星", "星尘杖·镇魂", "莉莉丝魔杖", "莉莉丝魔杖·本我", "莉莉丝魔杖·本我（复制品）")),
-        new PhantomWeaponJob("smn", "召唤师", StageItemsWithReplica("绿瞳列传", "绿瞳列传·天极", "绿瞳列传·魂晶", "绿瞳列传·魂灵", "绿瞳列传·新星", "绿瞳列传·镇魂", "启示录", "启示录·本我", "启示录·本我（复制品）")),
-        new PhantomWeaponJob("sch", "学者", StageItemsWithReplica("万辞全书", "万辞全书·天极", "万辞全书·魂晶", "万辞全书·魂灵", "万辞全书·新星", "万辞全书·镇魂", "最终宝典", "最终宝典·本我", "最终宝典·本我（复制品）")),
-        new PhantomWeaponJob("nin", "忍者", StageItemsWithReplica("吉光", "吉光·天极", "吉光·魂晶", "吉光·魂灵", "吉光·新星", "吉光·镇魂", "佐助之刀", "佐助之刀·本我", "佐助之刀·本我（复制品）")),
+        new PhantomWeaponJob("pld", "骑士", new[]
+        {
+            new[] { "无锋剑柯塔纳", "无锋剑柯塔纳（复制品）", "神圣盾", "神圣盾（复制品）" },
+            new[] { "无锋剑柯塔纳·天极", "无锋剑柯塔纳·天极（复制品）", "神圣盾·天极", "神圣盾·天极（复制品）" },
+            new[] { "无锋剑柯塔纳·魂晶", "无锋剑柯塔纳·魂晶（复制品）", "神圣盾·魂晶", "神圣盾·魂晶（复制品）" },
+            new[] { "无锋剑柯塔纳·魂灵", "无锋剑柯塔纳·魂灵（复制品）", "神圣盾·魂灵", "神圣盾·魂灵（复制品）" },
+            new[] { "无锋剑柯塔纳·新星", "无锋剑柯塔纳·新星（复制品）", "神圣盾·新星", "神圣盾·新星（复制品）" },
+            new[] { "无锋剑柯塔纳·镇魂", "无锋剑柯塔纳·镇魂（复制品）", "神圣盾·镇魂", "神圣盾·镇魂（复制品）" },
+            new[] { "王者之剑", "王者之剑（复制品）", "圣盾埃癸斯", "圣盾埃癸斯（复制品）" },
+            new[] { "王者之剑·本我", "王者之剑·本我（复制品）", "圣盾埃癸斯·本我", "圣盾埃癸斯·本我（复制品）" },
+        }),
+        new PhantomWeaponJob("mnk", "武僧", StageItemsWithReplicas("释法来", "释法来·天极", "释法来·魂晶", "释法来·魂灵", "释法来·新星", "释法来·镇魂", "凯撒裂爪", "凯撒裂爪·本我")),
+        new PhantomWeaponJob("war", "战士", StageItemsWithReplicas("勇悍斧", "勇悍斧·天极", "勇悍斧·魂晶", "勇悍斧·魂灵", "勇悍斧·新星", "勇悍斧·镇魂", "诸神黄昏斧", "诸神黄昏斧·本我")),
+        new PhantomWeaponJob("drg", "龙骑士", StageItemsWithReplicas("穿心枪盖博尔格", "穿心枪盖博尔格·天极", "穿心枪盖博尔格·魂晶", "穿心枪盖博尔格·魂灵", "穿心枪盖博尔格·新星", "穿心枪盖博尔格·镇魂", "圣枪朗基努斯", "圣枪朗基努斯·本我")),
+        new PhantomWeaponJob("brd", "吟游诗人", StageItemsWithReplicas("月神之弓", "月神之弓·天极", "月神之弓·魂晶", "月神之弓·魂灵", "月神之弓·新星", "月神之弓·镇魂", "与一之弓", "与一之弓·本我")),
+        new PhantomWeaponJob("whm", "白魔法师", StageItemsWithReplicas("酒神杖", "酒神杖·天极", "酒神杖·魂晶", "酒神杖·魂灵", "酒神杖·新星", "酒神杖·镇魂", "涅槃杖", "涅槃杖·本我")),
+        new PhantomWeaponJob("blm", "黑魔法师", StageItemsWithReplicas("星尘杖", "星尘杖·天极", "星尘杖·魂晶", "星尘杖·魂灵", "星尘杖·新星", "星尘杖·镇魂", "莉莉丝魔杖", "莉莉丝魔杖·本我")),
+        new PhantomWeaponJob("smn", "召唤师", StageItemsWithReplicas("绿瞳列传", "绿瞳列传·天极", "绿瞳列传·魂晶", "绿瞳列传·魂灵", "绿瞳列传·新星", "绿瞳列传·镇魂", "启示录", "启示录·本我")),
+        new PhantomWeaponJob("sch", "学者", StageItemsWithReplicas("万辞全书", "万辞全书·天极", "万辞全书·魂晶", "万辞全书·魂灵", "万辞全书·新星", "万辞全书·镇魂", "最终宝典", "最终宝典·本我")),
+        new PhantomWeaponJob("nin", "忍者", StageItemsWithReplicas("吉光", "吉光·天极", "吉光·魂晶", "吉光·魂灵", "吉光·新星", "吉光·镇魂", "佐助之刀", "佐助之刀·本我")),
     };
 
     public static readonly IReadOnlyList<PhantomWeaponProgressStage> AnimaProgressStages = new[]
@@ -491,11 +501,6 @@ public static class RelicWeaponGuide
     private static IReadOnlyList<IReadOnlyList<string>> StageItems(params string[] names)
         => names.Select(name => (IReadOnlyList<string>)new[] { name }).ToArray();
 
-    private static IReadOnlyList<IReadOnlyList<string>> StageItemsWithReplica(params string[] names)
-    {
-        var stages = StageItems(names).ToList();
-        stages[^2] = stages[^2].Append(names[^1]).ToArray();
-        stages.RemoveAt(stages.Count - 1);
-        return stages;
-    }
+    private static IReadOnlyList<IReadOnlyList<string>> StageItemsWithReplicas(params string[] names)
+        => names.Select(name => (IReadOnlyList<string>)new[] { name, $"{name}（复制品）" }).ToArray();
 }

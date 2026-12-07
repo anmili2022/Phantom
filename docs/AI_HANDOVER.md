@@ -144,6 +144,7 @@ PhantomWeaponTarget  // 秘影目标
 - 古武阶段材料、任务和本文书目标均已接入按角色/职业独立存储；FATE 列表标记和指定怪物自动追踪已接入，FATE 自动完成识别仍待实现。
 - 新增 `ZodiacMonsterTracker`：当前角色、当前古武职业和当前文书匹配时，根据聊天中的击败文本累计指定怪物击杀次数，达到 3 次后自动勾选；无法可靠识别的情况仍可手动勾选。
 - 本我阶段新增 12 个独立光阶段勾选，并将总数写入当前职业的 `RequirementProgress["zodiac-zeta-mahatma"]`。
+- 古武八个阶段的复制品 `Item.RowId` 已补入 `weapon-item-ids.txt`（`半成品（复制品）` 除外），同步当前角色后持有复制品即可点亮对应阶段，不再只识别本我复制品。
 - 悬浮窗新增古武监控卡片，可下拉选择职业和古武阶段，并显示对应阶段进度；设置页可单独关闭古武监控。
 - “监控古武”开关位于古武页面两个 Wiki 按钮右侧；与“监控幻武”独立，两个开关同时开启时悬浮窗依次显示两张监控卡片。
 - 古武悬浮监控卡片显示当前阶段的“下一步”目标，并根据魂晶、魂灵和普通材料阶段使用不同目标来源。
@@ -180,7 +181,8 @@ PhantomWeaponTarget  // 秘影目标
 - 新增 `DutyCompletionTracker`：按已确认的 `TerritoryType.RowId` 统一监听 `IDutyState.DutyCompleted`，自动标记古武黄道文书 27 个副本、黄道武器四任务 16 个副本和幻武秘影 35 个副本；古武使用 UI 当前选择职业，幻武使用全局完成集，只在游戏成功完成副本时标记。
 - 古武悬浮窗的“黄道”阶段同时展示四任务各自 `x/4`，并为每个未完成组提供下一个副本的 `AD执行`。
 - 狩猎助手保存车头最新 Flag；战斗中收到新点会停止旧导航并覆盖队列，脱战后只执行最后一点。悬浮窗提供“前往最新 Flag”；跨地图传送失败时禁止使用异地图坐标在当前地图继续寻路。
-- 曼武、雅武、幻武、绝武，以及古武、魂武、优武、义武的进度页底部增加“材料数量”卡片，使用固定 Item RowId 汇总；数量来源为当前已加载背包、鞍囊、雇员库存，以及 `ItemFinderModule.RetainerInventories` 雇员缓存（`ItemIds[i]` 配 `ItemCount[i]`）。曼武/幻武按每把 3 个、绝武按实际开放职业数、雅武按三种兑换比例、古武/魂武/优武/义武按 `(总职业 - 该阶段累计完成) × 每把数量` 计算需求。卡片悬停 tooltip 显示来源（可用 `PityItem.SourceOverride` 覆盖，否则按名字查 `RelicWeaponGuide.Series[].Stages[].Requirements[].Source`），右键打开灰机 wiki 物品页（可用 `PityItem.WikiTitle` 覆盖页名）。十二魂晶的 `SourceOverride` 地区按灰机 Wiki「黄道武器」页“魂晶掉落地点”表校正，与 `ZodiacGuide.AtmaTerritories` 保持一致；古武系列页提供“打开上古武器Wiki”和“打开黄道武器Wiki”两个按钮（后者由 `RelicWeaponSeries.SecondarySourceUrl` 提供）。
+- 武器成就兜底改为固定 `Achievement.RowId`：新增嵌入资源 `Phantom.WeaponAchievementIds`（`Features/Achievements/weapon-achievement-ids.txt`，465 条，格式 `系列|职业|阶段序号|Achievement.RowId|成就名`），`AchievementWeaponHistory` 不再在运行时按本地化成就名匹配，英文客户端同样能判定历史阶段。`docs/成就.csv` 仅保留为人工参考与 DEBUG「导出成就 ID」工具的数据源。
+- 曼武、雅武、幻武、绝武，以及古武、魂武、优武、义武的进度页底部增加“材料数量”卡片，使用固定 Item RowId 汇总；数量来源为当前已加载背包、鞍囊、雇员库存，以及 `ItemFinderModule.RetainerInventories` 雇员缓存（`ItemIds[i]` 配 `ItemCount[i]`）。曼武/幻武按每把 3 个、绝武按实际开放职业数、雅武按三种兑换比例、古武/魂武/优武/义武按 `(总职业 - 该阶段累计完成) × 每把数量` 计算需求。卡片悬停 tooltip 显示来源（可用 `PityItem.SourceOverride` 覆盖，否则按名字查 `RelicWeaponGuide.Series[].Stages[].Requirements[].Source`），右键打开灰机 wiki 物品页（可用 `PityItem.WikiTitle` 覆盖页名）。材料数量汇总时，会用 `RetainerManager.GetActiveRetainer()` 的 `RetainerId` 识别当前雇员，对其按物品取实时库存与 ItemFinder 缓存数量的较大值，避免雇员身上的材料被双倍统计，也不会因雇员页面未全部加载而少算。十二魂晶的 `SourceOverride` 地区按灰机 Wiki「黄道武器」页“魂晶掉落地点”表校正，与 `ZodiacGuide.AtmaTerritories` 保持一致；古武系列页提供“打开上古武器Wiki”和“打开黄道武器Wiki”两个按钮（后者由 `RelicWeaponSeries.SecondarySourceUrl` 提供）。
 - 绝武各单独页签底部也显示对应绝本图腾；总进度页显示全部七种图腾。
 - 左侧“当前联动”下方新增正式栏目“BIS联动”（图标 `FontAwesomeIcon.Table`），原 `/肝武 隐藏栏目` 入口已移除。
 - BIS 栏目含“装备列表、装备套装、设置、检索”四个页签；装备列表按部位顺序显示位置表格，装备套装按固定部位顺序展示。

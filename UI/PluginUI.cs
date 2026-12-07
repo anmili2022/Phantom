@@ -3586,6 +3586,7 @@ public sealed class PluginUI
             return result;
         }
 
+        Dictionary<uint, int>? liveRetainerQuantities = null;
         foreach (var inventoryType in PityInventoryTypes)
         {
             var container = inventoryManager->GetInventoryContainer(inventoryType);
@@ -3594,13 +3595,25 @@ public sealed class PluginUI
                 continue;
             }
 
+            var isRetainer = IsRetainerInventoryType(inventoryType);
+            if (isRetainer && liveRetainerQuantities == null)
+            {
+                liveRetainerQuantities = new Dictionary<uint, int>();
+            }
+
             for (var index = 0; index < container->Size; index++)
             {
                 var slot = container->GetInventorySlot(index);
                 var itemId = NormalizeItemId(slot->ItemId);
-                if (targets.Contains(itemId))
+                if (!targets.Contains(itemId))
                 {
-                    result[itemId] += slot->Quantity;
+                    continue;
+                }
+
+                result[itemId] += slot->Quantity;
+                if (isRetainer)
+                {
+                    liveRetainerQuantities![itemId] = liveRetainerQuantities.GetValueOrDefault(itemId) + slot->Quantity;
                 }
             }
         }
@@ -3608,14 +3621,19 @@ public sealed class PluginUI
         var finder = ItemFinderModule.Instance();
         if (finder != null)
         {
-            foreach (var retainerPointer in finder->RetainerInventories.Values)
+            // 已召唤雇员的实时库存与 ItemFinder 缓存是同一份数据，直接相加会翻倍。
+            // 当前雇员按物品取“实时库存 / 缓存数量”中的较大值，其余雇员仍按缓存累加。
+            var activeRetainerId = liveRetainerQuantities != null ? GetActiveRetainerId() : 0UL;
+            foreach (var cached in finder->RetainerInventories)
             {
-                var retainer = retainerPointer.Value;
+                var retainer = cached.Item2.Value;
                 if (retainer == null)
                 {
                     continue;
                 }
 
+                var isActiveRetainer = activeRetainerId != 0 && cached.Item1 == activeRetainerId;
+                var cachedQuantities = isActiveRetainer ? new Dictionary<uint, int>() : null;
                 var ids = retainer->ItemIds;
                 var counts = retainer->ItemCount;
                 for (var index = 0; index < ids.Length; index++)
@@ -3627,13 +3645,57 @@ public sealed class PluginUI
                     }
 
                     var quantity = index < counts.Length ? counts[index] : 0;
-                    result[itemId] += quantity > 0 ? quantity : 1;
+                    var amount = quantity > 0 ? quantity : 1;
+                    if (cachedQuantities == null)
+                    {
+                        result[itemId] += amount;
+                    }
+                    else
+                    {
+                        cachedQuantities[itemId] = cachedQuantities.GetValueOrDefault(itemId) + amount;
+                    }
+                }
+
+                if (cachedQuantities == null)
+                {
+                    continue;
+                }
+
+                foreach (var (itemId, amount) in cachedQuantities)
+                {
+                    var extra = amount - liveRetainerQuantities!.GetValueOrDefault(itemId);
+                    if (extra > 0)
+                    {
+                        result[itemId] += extra;
+                    }
                 }
             }
         }
 
         return result;
     }
+
+    private static unsafe ulong GetActiveRetainerId()
+    {
+        var manager = RetainerManager.Instance();
+        if (manager == null)
+        {
+            return 0UL;
+        }
+
+        var active = manager->GetActiveRetainer();
+        if (active != null)
+        {
+            return active->RetainerId;
+        }
+
+        return manager->LastSelectedRetainerId;
+    }
+
+    private static bool IsRetainerInventoryType(InventoryType type)
+        => type is InventoryType.RetainerPage1 or InventoryType.RetainerPage2 or InventoryType.RetainerPage3
+            or InventoryType.RetainerPage4 or InventoryType.RetainerPage5 or InventoryType.RetainerPage6
+            or InventoryType.RetainerPage7;
 
     private Dictionary<(string JobKey, string StageKey), IReadOnlyList<Item>> GetPhantomWeaponItemLookup()
     {
